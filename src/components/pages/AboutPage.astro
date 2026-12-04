@@ -6,26 +6,22 @@ const lang = getLanguage(Astro.url.pathname);
 const t = ui[lang];
 const korean = lang === "ko";
 const activities = [
-  [
-    korean ? "OraKle (KAIST 블록체인 학회)" : "OraKle (KAIST Blockchain Club)",
-    korean ? "학회장" : "President",
-    "2026.09",
-  ],
-  [
-    korean ? "OraKle (KAIST 블록체인 학회)" : "OraKle (KAIST Blockchain Club)",
-    korean ? "학회원" : "Member",
-    "2026.04",
-    "2026.08",
-  ],
-  ["Avalanche Team1 Korea", "DevRel", "2026.07"],
-  [
-    korean
+  {
+    group: korean
+      ? "OraKle (KAIST 블록체인 학회)"
+      : "OraKle (KAIST Blockchain Club)",
+    roles: [
+      [korean ? "학회장" : "President", "2026.09"],
+      [korean ? "학회원" : "Member", "2026.04", "2026.08"],
+    ],
+  },
+  { group: "Avalanche Team1 Korea", roles: [["DevRel", "2026.07"]] },
+  {
+    group: korean
       ? "ANA (충남대학교 알고리즘 동아리)"
       : "ANA (Chungnam National University Algorithm Club)",
-    korean ? "회장" : "President",
-    "2025.02",
-    "2026.01",
-  ],
+    roles: [[korean ? "회장" : "President", "2025.02", "2026.01"]],
+  },
 ];
 ---
 
@@ -86,21 +82,21 @@ const activities = [
             }</tr
           ></thead
         >
-        <tbody
-          >{
-            activities.map(([group, role, start, end]) => (
-              <tr>
-                <>
-                  <td>{group}</td>
+        {
+          activities.map(({ group, roles }) => (
+            <tbody>
+              {roles.map(([role, start, end], index) => (
+                <tr>
+                  {index === 0 && <td rowspan={roles.length}>{group}</td>}
                   <td>{role}</td>
                   <td>
                     {start}–{end ?? (korean ? "현재" : "present")}
                   </td>
-                </>
-              </tr>
-            ))
-          }</tbody
-        >
+                </tr>
+              ))}
+            </tbody>
+          ))
+        }
       </table>
     </div>
   </main>

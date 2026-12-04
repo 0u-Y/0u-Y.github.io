@@ -5,8 +5,7 @@ import Card from "@/components/Card.astro";
 import { getSortedPosts } from "@/utils/getSortedPosts";
 import config from "@/config";
 import { profile } from "@/astro-paper.config";
-import Arrow from "@/assets/icons/IconArrowRight.svg";
-import { getLanguage, localizedPath, ui } from "@/i18n";
+import { getLanguage, ui } from "@/i18n";
 const lang = getLanguage(Astro.url.pathname);
 const t = ui[lang];
 const posts = getSortedPosts(await getCollection("posts")).filter(
@@ -24,12 +23,6 @@ const featured = posts.filter(post => post.data.featured).slice(0, 3);
       <p class="intro-copy">
         {lang === "ko" ? profile.introductionKo : profile.introduction}
       </p>
-      <div class="intro-links">
-        <a href={localizedPath("/research/", lang)}>{t.research} <Arrow /></a><a
-          href={localizedPath("/open-source/", lang)}
-          >{t["open-source"]} <Arrow /></a
-        >
-      </div>
       <div class="contact-links">
         {profile.github && <a href={profile.github}>GitHub</a>}
       </div>

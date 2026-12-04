@@ -164,22 +164,6 @@ p {
   line-height: 1.85;
   color: #4a525b;
 }
-.intro-links {
-  display: flex;
-  gap: 28px;
-  margin-top: 25px;
-  font-size: 14px;
-  font-weight: 550;
-}
-.intro-links a {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-.intro-links svg {
-  width: 17px;
-  height: 17px;
-}
 .contact-links {
   display: flex;
   gap: 20px;
