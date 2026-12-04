@@ -4,9 +4,9 @@ import { defineAstroPaperConfig } from "./src/types/config";
 export const profile = {
   name: "YoungWoo Yang",
   introduction:
-    "I contribute to Ethereum clients and study blockchain systems. Here, I share notes on core development, research papers, and experiments",
+    "I contribute to open-source Ethereum projects. I’m interested in the design and implementation of blockchain protocols.",
   introductionKo:
-    "Ethereum 클라이언트 개발에 참여하고 블록체인 시스템을 공부합니다. 개발하며 배운 점과 읽은 논문, 직접 해본 실험을 기록합니다.",
+    "블록체인 프로토콜의 설계와 구현에 관심이 있고, 이더리움 오픈소스에 기여하고 있습니다.",
   github: "https://github.com/0u-Y",
   email: "yyw1000@naver.com",
 };
@@ -16,8 +16,7 @@ export default defineAstroPaperConfig({
     url: "https://ericyang.dev",
     title: `${profile.name} — Research & Open Source`,
     author: profile.name,
-    description:
-      "Questions, experiments, and open-source field notes on Ethereum clients and distributed systems.",
+    description: "Research notes and open-source work by YoungWoo Yang.",
     lang: "en",
     timezone: "Asia/Seoul",
   },

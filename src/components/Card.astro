@@ -6,20 +6,26 @@ import { localizedPath, ui } from "@/i18n";
 type Props = {
   post: CollectionEntry<"posts">;
   featured?: boolean;
+  heading?: "h2" | "h3";
   showCategory?: boolean;
 };
-const { post, featured = false, showCategory = true } = Astro.props;
+const {
+  post,
+  featured = false,
+  showCategory = true,
+  heading: Heading = "h3",
+} = Astro.props;
 const t = ui[post.data.lang];
 ---
 
 <li class:list={["post-row", { "featured-row": featured }]}>
   <Datetime pubDatetime={post.data.pubDatetime} lang={post.data.lang} />
   <div class="post-summary">
-    <h3>
+    <Heading class="post-title">
       <a href={getPostUrl(post.id, post.filePath, post.data.lang)}
         >{post.data.title}</a
       >
-    </h3>
+    </Heading>
     <p lang={post.data.lang}>{post.data.description}</p>
     <div class="post-meta">
       {

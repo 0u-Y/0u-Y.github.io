@@ -142,7 +142,8 @@ h2 {
   font-weight: 600;
   letter-spacing: -0.02em;
 }
-h3 {
+h3,
+.post-title {
   font-size: 17px;
   font-weight: 550;
   letter-spacing: -0.015em;
@@ -230,10 +231,10 @@ p {
 .post-row > .date {
   padding-top: 3px;
 }
-.post-summary h3 a {
+.post-title a {
   color: var(--ink);
 }
-.post-summary h3 a:hover {
+.post-title a:hover {
   color: var(--blue);
 }
 .post-summary p {

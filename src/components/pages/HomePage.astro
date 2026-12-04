@@ -39,10 +39,7 @@ const featured = posts.filter(post => post.data.featured).slice(0, 3);
         <section class="writing-section" aria-labelledby="selected-heading">
           <>
             <div class="section-heading">
-              <>
-                <h2 id="selected-heading">{t.selected}</h2>
-                <span>{t.selectedHint}</span>
-              </>
+              <h2 id="selected-heading">{t.selected}</h2>
             </div>
             <ul class="post-list">
               {featured.map(post => (

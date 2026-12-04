@@ -1,5 +1,5 @@
 ---
-title: "Replace with your research question"
+title: "Replace with your title"
 description: "Replace with a short description."
 pubDatetime: 2026-10-15T09:00:00+09:00
 category: research
@@ -7,17 +7,13 @@ format: investigation
 featured: false
 draft: true
 lang: en
-tags: [ethereum]
+tags: []
 ---
 
-## Question
+## Topic or question
 
-## Prior work
+## Background
 
-## Method and reproducibility
+## Analysis and evidence
 
-## Observations
-
-## Interpretation and limitations
-
-## Next steps
+## Open questions
